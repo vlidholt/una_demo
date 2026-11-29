@@ -1,7 +1,7 @@
 # Demo
 
 A small professional network, built entirely from
-[una](https://github.com/vlidholt/una) widgets: a home feed with
+[una](https://github.com/serverpod/una) widgets: a home feed with
 stories, posts and comments; jobs with filters, an Easy Apply stepper and a
 board of your applications; messages with an assistant that streams its
 replies; a profile, notifications, search and settings. Everything in it is
@@ -15,7 +15,7 @@ It is the app `una`'s default look was measured from, and it follows
 the theme's form factor: one layout for a desktop window, another for a
 phone, and a navigation rail in between. For the documentation of every
 component, with live previews and a theme editor, see the
-[component library](https://vlidholt.github.io/una/).
+[component library](https://docs.serverpod.dev/una/).
 
 ## Running it
 
@@ -32,7 +32,7 @@ macOS that needs the `com.apple.security.network.client` entitlement in
 
 ### Against a local una
 
-`una` comes from git (`main` of `vlidholt/una`, pinned by
+`una` comes from git (`main` of `serverpod/una`, pinned by
 `pubspec.lock`). To work against a checkout next to this one, create a
 `pubspec_overrides.yaml` (it is gitignored):
 

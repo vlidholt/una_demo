@@ -6,7 +6,7 @@ Written for whoever (or whatever) picks the work up next.
 ## What this is
 
 **Demo** is a fictional professional network built entirely from
-[`una`](https://github.com/vlidholt/una) widgets. It replicates the
+[`una`](https://github.com/serverpod/una) widgets. It replicates the
 designs that `una`'s default style (`StyleTokens.fluid`) was measured
 from, on the designs' own teal palette (`TealColorScheme`, kept here in
 `lib/teal_color_scheme.dart`; the package's default colours are Ocean
@@ -26,7 +26,7 @@ apply here. Read it before changing anything that looks like a workaround.
 
 ## Depending on una
 
-- `pubspec.yaml` takes `una` from git, `main` of `vlidholt/una`,
+- `pubspec.yaml` takes `una` from git, `main` of `serverpod/una`,
   and `pubspec.lock` pins the commit. Move it with
   `flutter pub upgrade una`, and commit the lock.
 - For local work against a checkout beside this one, a **gitignored**
