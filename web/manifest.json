@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#0F766E",
     "theme_color": "#0F766E",
-    "description": "Una, a fictional professional network: the demo app of the una Flutter package.",
+    "description": "Una, a fictional professional network: the demo app of the Una kit Flutter package.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

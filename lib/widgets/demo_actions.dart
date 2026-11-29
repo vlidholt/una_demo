@@ -564,7 +564,7 @@ void openFooterLink(BuildContext context, String link) {
             title: Text(link == 'About' ? 'About Demo' : link),
             description: const Text(
               'Demo is a fictional professional network. It exists to '
-              'show una, the Flutter component library every screen '
+              'show Una kit, the Flutter component library every screen '
               'here is built from: the people, companies, jobs and posts '
               'are invented, and nothing you do is sent anywhere.',
             ),
