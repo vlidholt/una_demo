@@ -219,6 +219,13 @@ apply here. Read it before changing anything that looks like a workaround.
   grey (CSS samples only under the element), and isolating each card with
   `Clip.antiAliasWithSaveLayer` cost a save layer and a filter per card.
   A story's name sits on a scrim with no filter (`home_stories.dart`).
+- **A button on a photograph is a glass button.** `ProfileCoverButton`
+  is `IconButton.glass` (the phone's round header button) or
+  `Button.glass` ("Edit cover"): Liquid Glass on iOS and macOS, una's
+  frosted glass elsewhere. A few on a cover are worth their filters; a
+  label on every card is not (above).
+- **No x on a dialog or sheet a tap outside closes.** The previews and the
+  story viewer have none; tests close them with a tap outside.
 - **A row of chips choosing one of several** is a
   `ChipGroup(value:, allowDeselection: false, wrap: false)`, which
   fades at the edge it scrolls beyond; an action held at the start or end

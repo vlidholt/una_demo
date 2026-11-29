@@ -11,7 +11,6 @@ import 'package:una_demo/screens/search_screen.dart';
 import 'package:una_demo/widgets/demo_metrics.dart';
 import 'package:una_demo/widgets/demo_pieces.dart';
 import 'package:una_demo/widgets/person_avatar.dart';
-import 'package:una_demo/widgets/profile_common.dart';
 import 'package:una_demo/widgets/settings_controller.dart';
 import 'package:una_demo/widgets/settings_links.dart';
 
@@ -96,13 +95,6 @@ class _StoryViewerState extends State<_StoryViewer> {
         padding: EdgeInsets.zero,
         borderRadius: radius,
         constraints: const BoxConstraints(maxWidth: 380),
-      ),
-      // The profile's round glass button: white on a dark scrim, where the
-      // dialog's own would be dark on the photograph.
-      closeButton: ProfileCoverButton(
-        icon: PhosphorIconsRegular.x,
-        semanticLabel: 'Close',
-        onPressed: () => Navigator.of(context).pop(),
       ),
       semanticLabel: '${person.name}’s story',
       child: ClipRRect(

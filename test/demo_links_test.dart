@@ -107,7 +107,8 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Julian Reyes’s story').first);
       await settle(tester);
       expect(find.text('Reply to Julian'), findsOneWidget);
-      await tester.tap(find.bySemanticsLabel('Close'));
+      // No close button: a tap outside the dialog closes it.
+      await tester.tapAt(const Offset(4, 4));
       await settle(tester);
       expect(find.text('Reply to Julian'), findsNothing);
 
@@ -131,8 +132,9 @@ void main() {
         find.descendant(of: dialog, matching: find.text('Connected')),
         findsOneWidget,
       );
-      await tester.tap(find.bySemanticsLabel('Close'));
+      await tester.tapAt(const Offset(4, 4));
       await settle(tester);
+      expect(find.byType(Dialog), findsNothing);
 
       await tapAndSettle(
         tester,

@@ -316,7 +316,8 @@ void main() {
         ),
       );
       await settleFrames(tester, frames: 4);
-      await tester.tap(find.bySemanticsLabel('Close'));
+      // No close button: a tap outside the preview closes it.
+      await tester.tapAt(const Offset(4, 4));
       await settleFrames(tester);
       expect(find.widgetWithText(DemoPillButton, 'Pending'), findsOneWidget);
 

@@ -214,7 +214,6 @@ class _PersonPreview extends StatelessWidget {
         final mutuals = _mutualsOf(person);
         return Dialog(
           style: DialogTheme(constraints: _previewConstraints),
-          showCloseButton: true,
           semanticLabel: person.name,
           actions: _previewActions(context, [
             Button.outline(
@@ -326,7 +325,6 @@ class _CompanyPreview extends StatelessWidget {
       listenable: network,
       builder: (context, _) => Dialog(
         style: DialogTheme(constraints: _previewConstraints),
-        showCloseButton: true,
         semanticLabel: company.name,
         actions: _previewActions(context, [
           Button.outline(

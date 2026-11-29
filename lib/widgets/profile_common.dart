@@ -264,12 +264,12 @@ class ProfileTextLink extends StatelessWidget {
   }
 }
 
-/// A frosted button that sits on the cover photograph.
+/// A button that sits on the cover photograph, on glass: Liquid Glass on
+/// iOS and macOS, una's frosted glass elsewhere (`Button.glass`).
 ///
-/// With a [label] it is the desktop's "Edit cover": a light glass rectangle.
-/// Without one it is the phone's round header button on a dark scrim. Both
-/// are drawn in literal white, because they sit on a photograph and do not
-/// follow the theme's colours; their sizes are the theme's button sizes.
+/// With a [label] it is the desktop's "Edit cover", a capsule; without one
+/// it is the phone's round header button. Their sizes are the theme's
+/// button sizes.
 class ProfileCoverButton extends StatelessWidget {
   const ProfileCoverButton({
     required this.icon,
@@ -287,65 +287,20 @@ class ProfileCoverButton extends StatelessWidget {
 
   final VoidCallback? onPressed;
 
-  static const _white = Color(0xFFFFFFFF);
-  static const _hairline = Color(0x4DFFFFFF);
-
-  /// `rgba(255,255,255,.22)`, and a step heavier under the pointer.
-  static const _lightFill = Color(0x38FFFFFF);
-  static const _lightFillHover = Color(0x52FFFFFF);
-
-  /// `rgba(9,9,11,.24)`, and a step heavier under the pointer.
-  static const _darkFill = Color(0x3D09090B);
-  static const _darkFillHover = Color(0x5C09090B);
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final sizes = theme.buttonSizesTheme;
     final text = label;
-    final round = text == null;
-    final size = round ? sizes.icon! : sizes.regular!;
-    final radius = round ? theme.radii.full : theme.radius;
-
-    return Pressable(
+    if (text == null) {
+      return IconButton.glass(
+        icon: PhosphorIcon(icon),
+        semanticLabel: semanticLabel,
+        onPressed: onPressed,
+      );
+    }
+    return Button.glass(
+      leading: PhosphorIcon(icon),
       onPressed: onPressed,
-      semanticLabel: semanticLabel,
-      builder: (context, states) {
-        final hovered =
-            states.contains(WidgetState.hovered) ||
-            states.contains(WidgetState.pressed);
-        return FocusRing(
-          visible: states.contains(WidgetState.focused),
-          borderRadius: radius,
-          child: Glass(
-            color: round
-                ? (hovered ? _darkFillHover : _darkFill)
-                : (hovered ? _lightFillHover : _lightFill),
-            border: Border.all(color: _hairline),
-            borderRadius: radius,
-            width: round ? size.height : null,
-            height: size.height,
-            padding: round ? null : size.padding,
-            alignment: round ? Alignment.center : null,
-            child: round
-                ? PhosphorIcon(icon, size: size.iconSize, color: _white)
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: theme.gap(GapSize.sm),
-                    children: [
-                      PhosphorIcon(icon, size: size.iconSize, color: _white),
-                      Text(
-                        text,
-                        style: theme.textTheme.small.copyWith(
-                          height: 1,
-                          color: _white,
-                        ),
-                      ),
-                    ],
-                  ),
-          ),
-        );
-      },
+      child: Text(text),
     );
   }
 }
